@@ -1,0 +1,138 @@
+#include <stdio.h>
+#include <string.h>
+#define STB_IMAGE_IMPLEMENTATION
+#include "stb_image.h"
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
+#define uchar unsigned char
+
+void help_message(void) {
+    printf("[fckstr] Image Editor\n"
+       "--------------------\n"
+       "\n"
+       "ABOUT:\n"
+       "  Fckstr is a lightweight tool for editing images\n"
+       "  directly from your terminal.\n"
+       "\n"
+       "USAGE:\n"
+       "  fckstr <IMAGE_PATH> <OPTION>\n"
+       "\n"
+       "OPTIONS:\n"
+       "  -gray        Convert image to grayscale\n"
+       "  -invert      Invert image colors\n"
+       "  -threshold   Convert image to black and white\n"
+       "  --version    Display version information\n"
+       "  --help       Display this help message\n"
+       "\n"
+       "EXAMPLES:\n"
+       "  fckstr test.png -gray\n"
+       "  fckstr test.png -invert\n"
+       "  fckstr test.png -threshold\n"
+       "\n"
+       "------------------------------------------------\n"
+       "  Fckstr - Beta 0.1\n"
+       "  -made by cog-\n");
+       exit(0);
+}
+
+void brightness_calculation(int *r, int *g, int *b, int threshold) {
+    int brightness = (*r+*g+*b)/3;
+        if (brightness > threshold) {
+             *r = 255;
+             *g = 255;
+             *b = 255;
+        }
+        else {
+            *r = 0;
+            *g = 0;
+            *b = 0;
+        } 
+}
+
+int user_cli_args (int argc, char **argv) {
+    if (argc == 2 && strcmp(argv[1],"--version")==0) {
+        printf("fckstr version: 0.0.1");
+        exit(1);
+    }
+    if (argc == 1) {
+        printf("You must provide more arguements!\nuse '--help' for more information");
+        exit(1);
+    }
+    if (argc == 2 && strcmp(argv[1],"--help")==0) {
+        help_message();
+    }
+}
+
+int main (int argc, char **argv) {
+    user_cli_args(argc,argv);
+
+    int height, width, channels;
+    int r, g, b;
+    int threshold = 128;
+
+    uchar *img = stbi_load(argv[1],&width,&height,&channels,0);
+
+    if (img == NULL) {
+        printf("failed to load the image: %s\n",stbi_failure_reason());
+        return 1;
+    }
+
+    if (argc == 3 && strcmp (argv [2], "-gray")==0)
+        
+        {
+
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            int index = (y * width + x) * channels;
+            r = img[index];
+            g = img[index + 1];
+            b = img[index + 2];
+            int gray = (r + g + b) / 3;
+            img[index] = gray;
+            img[index+1] = gray;
+            img[index+2] = gray;
+        }
+    }
+    
+    stbi_write_png("fckstr_gray.png", width, height, channels, img, (width*channels));
+    }
+    if (argc == 3 && strcmp (argv[2], "-invert")==0) 
+    {
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            int index = ( y * width + x) * channels;
+            r = img[index];
+            g = img[index+1];
+            b = img[index+2];
+            int r_invert = 255 - r;
+            int g_invert = 255 - g;
+            int b_invert = 255 - b;
+            img[index] = r_invert;
+            img[index+1] = g_invert;
+            img[index+2] = b_invert;
+        }
+        
+     }
+     stbi_write_png("fckstr_invert.png", width, height, channels, img, (width*channels));
+    }
+
+    if (argc == 3 && strcmp (argv[2], "-threshold")==0) {
+
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            int index = (y * width + x) *channels;
+            r = img[index];
+            g = img[index+1];
+            b = img[index+2];
+            brightness_calculation(&r,&g,&b,threshold);
+            img[index] = r;
+            img[index+1] = g;
+            img[index+2] = b;
+        }
+     }
+    stbi_write_png("fckstr_threshold.png", width, height, channels, img, (width*channels));
+    }
+    
+
+    return 0;
+}
