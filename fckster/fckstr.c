@@ -113,6 +113,26 @@ void apply_threshold(uchar *img, int width, int height, int channels,int thresho
      }
 }
 
+void effect_engine(uchar *img, int width, int height,int channels,int threshold,char **argv, int argc){
+    if (argc == 3 && strcmp (argv [2], "-gray")==0) {
+    apply_gray_scale(img, width, height, channels);  
+    stbi_write_png("fckstr_gray.png", width, height, channels, img, (width*channels));
+    }
+
+
+    else if (argc == 3 && strcmp (argv[2], "-invert")==0) 
+    {
+     apply_invert(img,width,height,channels);
+     stbi_write_png("fckstr_invert.png", width, height, channels, img, (width*channels));
+    }
+
+    else if (argc == 3 && strcmp (argv[2], "-threshold")==0) {
+    apply_threshold(img,width,height,channels,threshold);
+    stbi_write_png("fckstr_threshold.png", width, height, channels, img, (width*channels));
+    }
+    
+}
+
 int main (int argc, char **argv) {
     user_cli_args(argc,argv);
 
@@ -126,23 +146,8 @@ int main (int argc, char **argv) {
         return 1;
     }
 
-    if (argc == 3 && strcmp (argv [2], "-gray")==0) {
-    apply_gray_scale(img, width, height, channels);  
-    stbi_write_png("fckstr_gray.png", width, height, channels, img, (width*channels));
-    }
+    effect_engine(img,width,height,channels,threshold,argv,argc);
 
-
-    if (argc == 3 && strcmp (argv[2], "-invert")==0) 
-    {
-     apply_invert(img,width,height,channels);
-     stbi_write_png("fckstr_invert.png", width, height, channels, img, (width*channels));
-    }
-
-    if (argc == 3 && strcmp (argv[2], "-threshold")==0) {
-    apply_threshold(img,width,height,channels,threshold);
-    stbi_write_png("fckstr_threshold.png", width, height, channels, img, (width*channels));
-    }
-    
 
     return 0;
 }
