@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
@@ -63,47 +64,29 @@ int user_cli_args (int argc, char **argv) {
     }
 }
 
-int main (int argc, char **argv) {
-    user_cli_args(argc,argv);
-
-    int height, width, channels;
-    int r, g, b;
-    int threshold = 128;
-
-    uchar *img = stbi_load(argv[1],&width,&height,&channels,0);
-
-    if (img == NULL) {
-        printf("failed to load the image: %s\n",stbi_failure_reason());
-        return 1;
-    }
-
-    if (argc == 3 && strcmp (argv [2], "-gray")==0)
-        
-        {
-
-    for (int y = 0; y < height; y++) {
+void apply_gray_scale (uchar *img, int width, int height, int channels) {
+        for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
             int index = (y * width + x) * channels;
-            r = img[index];
-            g = img[index + 1];
-            b = img[index + 2];
+           int r = img[index];
+           int g = img[index + 1];
+           int b = img[index + 2];
             int gray = (r + g + b) / 3;
             img[index] = gray;
             img[index+1] = gray;
             img[index+2] = gray;
         }
     }
-    
-    stbi_write_png("fckstr_gray.png", width, height, channels, img, (width*channels));
-    }
-    if (argc == 3 && strcmp (argv[2], "-invert")==0) 
-    {
+
+}
+
+void apply_invert(uchar *img, int width, int height, int channels) {
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
             int index = ( y * width + x) * channels;
-            r = img[index];
-            g = img[index+1];
-            b = img[index+2];
+            int r = img[index];
+            int g = img[index+1];
+            int b = img[index+2];
             int r_invert = 255 - r;
             int g_invert = 255 - g;
             int b_invert = 255 - b;
@@ -113,23 +96,50 @@ int main (int argc, char **argv) {
         }
         
      }
-     stbi_write_png("fckstr_invert.png", width, height, channels, img, (width*channels));
-    }
+}
 
-    if (argc == 3 && strcmp (argv[2], "-threshold")==0) {
-
-    for (int y = 0; y < height; y++) {
+void apply_threshold(uchar *img, int width, int height, int channels,int threshold) {
+        for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
             int index = (y * width + x) *channels;
-            r = img[index];
-            g = img[index+1];
-            b = img[index+2];
+            int r = img[index];
+            int g = img[index+1];
+            int b = img[index+2];
             brightness_calculation(&r,&g,&b,threshold);
             img[index] = r;
             img[index+1] = g;
             img[index+2] = b;
         }
      }
+}
+
+int main (int argc, char **argv) {
+    user_cli_args(argc,argv);
+
+    int height, width, channels;
+    int threshold = 128;
+
+    uchar *img = stbi_load(argv[1],&width,&height,&channels,0);
+
+    if (img == NULL) {
+        printf("failed to load the image: %s\n",stbi_failure_reason());
+        return 1;
+    }
+
+    if (argc == 3 && strcmp (argv [2], "-gray")==0) {
+    apply_gray_scale(img, width, height, channels);  
+    stbi_write_png("fckstr_gray.png", width, height, channels, img, (width*channels));
+    }
+
+
+    if (argc == 3 && strcmp (argv[2], "-invert")==0) 
+    {
+     apply_invert(img,width,height,channels);
+     stbi_write_png("fckstr_invert.png", width, height, channels, img, (width*channels));
+    }
+
+    if (argc == 3 && strcmp (argv[2], "-threshold")==0) {
+    apply_threshold(img,width,height,channels,threshold);
     stbi_write_png("fckstr_threshold.png", width, height, channels, img, (width*channels));
     }
     
