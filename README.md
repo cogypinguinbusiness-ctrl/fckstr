@@ -1,6 +1,6 @@
 # fckstr
 
-A lightweight command-line image editor written in C, featuring simple image effects and more to come.
+A lightweight command-line image editor written in pure C, featuring simple image effects and more to come.
 
 ## Updates
 
