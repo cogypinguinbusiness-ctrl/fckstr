@@ -33,6 +33,7 @@ If you want to use Fckstr without typing `.\` or navigating to its folder every 
 - `-gray` — Converts an image to grayscale.
 - `-invert` — Inverts the image's colors.
 - `-threshold` — Converts an image to black and white.
+- `-negative` — applies negative effect onto the image.
 - `--help` — Displays the help message.
 - `--version` — Displays the current version.
 
