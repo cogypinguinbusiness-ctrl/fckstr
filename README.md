@@ -2,6 +2,12 @@
 
 A lightweight command-line image editor written in C, featuring simple image effects and more to come.
 
+## Updates
+
+**fckstr beta is now at version 0.0.2!**
+
+A new effect, **Negative**, has been added.
+
 ## download
 
 To download Fckstr, it is as easy as downloading `fckstr.exe` from the main page.
