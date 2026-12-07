@@ -31,7 +31,7 @@ void help_message(void) {
        "  fckstr test.png -threshold\n"
        "\n"
        "------------------------------------------------\n"
-       "  Fckstr - Beta 0.1\n"
+       "  Fckstr - Beta 0.0.2\n"
        "  -made by cog-\n");
        exit(0);
 }
@@ -52,7 +52,7 @@ void brightness_calculation(int *r, int *g, int *b, int threshold) {
 
 int user_cli_args (int argc, char **argv) {
     if (argc == 2 && strcmp(argv[1],"--version")==0) {
-        printf("fckstr version: 0.0.1");
+        printf("fckstr version: 0.0.2");
         exit(1);
     }
     if (argc == 1) {
@@ -113,6 +113,24 @@ void apply_threshold(uchar *img, int width, int height, int channels,int thresho
      }
 }
 
+void apply_negative (uchar *img, int width, int height, int channels) {
+    for (int y = 0; y < height; y++){
+        for (int x = 0; x < width; x++){
+            int index = ( y * width + x) *channels;
+            int r = img[index];
+            int g = img[index+1];
+            int b = img[index+2];
+            int gray = (r+g+b)/3;
+            int new_r = 255 - gray;
+            int new_g = 255 - gray;
+            int new_b = 255 - gray;
+            img[index] = new_r;
+            img[index+1] = new_g;
+            img[index+2] = new_b;
+        }
+    }
+}
+
 void effect_engine(uchar *img, int width, int height,int channels,int threshold,char **argv, int argc){
     if (argc == 3 && strcmp (argv [2], "-gray")==0) {
     apply_gray_scale(img, width, height, channels);  
@@ -129,6 +147,10 @@ void effect_engine(uchar *img, int width, int height,int channels,int threshold,
     else if (argc == 3 && strcmp (argv[2], "-threshold")==0) {
     apply_threshold(img,width,height,channels,threshold);
     stbi_write_png("fckstr_threshold.png", width, height, channels, img, (width*channels));
+    }
+    else if (argc == 3 && strcmp (argv[2],"-negative")==0){
+        apply_negative(img,width,height,channels);
+        stbi_write_png("fckstr_negative.png", width, height, channels, img, (width*channels));
     }
     
 }
