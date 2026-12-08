@@ -4,9 +4,21 @@ A lightweight command-line image editor written in pure C, featuring simple imag
 
 ## Updates
 
-**fckstr beta is now at version 0.0.2!**
+**fckstr beta is now at version 0.0.3!**
 
-A new effect, **Negative**, has been added.
+- to use it, simply type
+
+```
+-saturation <NUMBER_OF_CHOICE>
+```
+
+example 
+
+```
+-saturation 1
+```
+
+A new effect, **saturation**, has been added.
 
 ## download
 
@@ -34,6 +46,7 @@ If you want to use Fckstr without typing `.\` or navigating to its folder every 
 - `-invert` — Inverts the image's colors.
 - `-threshold` — Converts an image to black and white.
 - `-negative` — applies negative effect onto the image.
+- `-saturation <NUM_OF_CHOICE>` — Saturates the image.
 - `--help` — Displays the help message.
 - `--version` — Displays the current version.
 
@@ -55,6 +68,6 @@ Much thanks to Sean Barrett and everyone who contributed to these libraries!
 
 ## version
 
-Fckstr — Beta 0.1
+Fckstr — Beta 0.3
 
 Made by cog.
