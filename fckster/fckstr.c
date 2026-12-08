@@ -22,6 +22,8 @@ void help_message(void) {
        "  -gray        Convert image to grayscale\n"
        "  -invert      Invert image colors\n"
        "  -threshold   Convert image to black and white\n"
+       "  -negative    applies negative effect onto the image\n"
+       "  -saturation  Saturates the image\n"       
        "  --version    Display version information\n"
        "  --help       Display this help message\n"
        "\n"
@@ -29,9 +31,11 @@ void help_message(void) {
        "  fckstr test.png -gray\n"
        "  fckstr test.png -invert\n"
        "  fckstr test.png -threshold\n"
+       "  fckstr test.png -negative\n"
+       "  fckstr test.png -saturation -<NUMBER_OF_CHOICE>\n"
        "\n"
        "------------------------------------------------\n"
-       "  Fckstr - Beta 0.0.2\n"
+       "  Fckstr - Beta 0.0.3\n"
        "  -made by cog-\n");
        exit(0);
 }
@@ -131,6 +135,44 @@ void apply_negative (uchar *img, int width, int height, int channels) {
     }
 }
 
+void apply_saturation (uchar *img, int width, int height, int channels,char **argv, int argc) {
+    double factor = atof(argv[3]);
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            int index = (y * width + x) * channels;
+            int r = img[index];
+            int g = img[index+1];
+            int b = img[index+2];
+            int gray = (r + g + b )/3;
+            double new_r = gray + (r - gray) *factor;
+            double new_g = gray + (g - gray) *factor;
+            double new_b = gray + (b - gray) *factor;
+            if (new_r < 0) {
+                new_r = 0;
+            }
+            else if (new_r > 255) {
+                new_r = 255;
+            }
+            if (new_g < 0) {
+                new_g = 0;
+            }
+            else if (new_g > 255) {
+                new_g = 255;
+            }
+            if (new_b < 0) {
+                new_b = 0;
+            }
+            else if (new_b > 255) {
+                new_b = 255;
+            }
+            img [index] = new_r;
+            img [index+1] = new_g;
+            img [index+2] = new_b;
+             
+        }
+    }
+}
+
 void effect_engine(uchar *img, int width, int height,int channels,int threshold,char **argv, int argc){
     if (argc == 3 && strcmp (argv [2], "-gray")==0) {
     apply_gray_scale(img, width, height, channels);  
@@ -151,6 +193,10 @@ void effect_engine(uchar *img, int width, int height,int channels,int threshold,
     else if (argc == 3 && strcmp (argv[2],"-negative")==0){
         apply_negative(img,width,height,channels);
         stbi_write_png("fckstr_negative.png", width, height, channels, img, (width*channels));
+    }
+    else if (argc == 4 && strcmp(argv[2],"-saturation")==0){
+        apply_saturation(img,width,height,channels,argv,argc);
+        stbi_write_png("fckstr_saturated.png", width, height, channels, img, (width*channels));
     }
     
 }
