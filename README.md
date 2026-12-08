@@ -6,6 +6,8 @@ A lightweight command-line image editor written in pure C, featuring simple imag
 
 **fckstr beta is now at version 0.0.3!**
 
+A new effect, **saturation**, has been added.
+
 - to use it, simply type
 
 ```
@@ -18,7 +20,6 @@ example
 -saturation 1
 ```
 
-A new effect, **saturation**, has been added.
 
 ## download
 
