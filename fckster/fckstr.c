@@ -56,7 +56,7 @@ void brightness_calculation(int *r, int *g, int *b, int threshold) {
 
 int user_cli_args (int argc, char **argv) {
     if (argc == 2 && strcmp(argv[1],"--version")==0) {
-        printf("fckstr version: 0.0.2");
+        printf("fckstr version: 0.0.3");
         exit(1);
     }
     if (argc == 1) {
