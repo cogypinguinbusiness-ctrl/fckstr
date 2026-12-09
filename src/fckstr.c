@@ -39,7 +39,7 @@ void help_message(void) {
        "\n"
        "------------------------------------------------\n"
        "  Fckstr - Beta 0.0.4\n"
-       "  -made by cog-\n");
+       "  -made by k3iz3r-\n");
        exit(0);
 }
 
