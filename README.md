@@ -33,7 +33,7 @@ fckstr -test.jpg -ascii
 To download Fckstr, clone the repository:
 
 ```bash
-git clone https://github.com/cogypinguinbusiness-ctrl/fckstr.git
+git clone https://github.com/k3izer0/fckstr.git
 ```
 
 Then, navigate into the `fckster` directory. You can run the program using the following command (make sure your image is in the same directory):
