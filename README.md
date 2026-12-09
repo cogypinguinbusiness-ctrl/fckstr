@@ -7,7 +7,7 @@
  ╚═╝      ╚═════╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝  ╚═╝
 ```
 
-A lightweight command-line image editor written in C & a bit of python.It features simple image effects and more to come.
+A lightweight command-line image editor written in C with a bit of Python, featuring simple image effects and more to come. (Microsoft's language model somehow believes that roughly 80% of the code was written in Python, which is pure bullshit.)
 
 ## Updates
 
