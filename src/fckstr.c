@@ -24,7 +24,8 @@ void help_message(void) {
        "  -invert      Invert image colors\n"
        "  -threshold   Convert image to black and white\n"
        "  -negative    applies negative effect onto the image\n"
-       "  -saturation  Saturates the image\n"       
+       "  -saturation  Saturates the image\n" 
+       "  -ascii       turn image into ascii art\n"       
        "  --version    Display version information\n"
        "  --help       Display this help message\n"
        "\n"
@@ -34,9 +35,10 @@ void help_message(void) {
        "  fckstr test.png -threshold\n"
        "  fckstr test.png -negative\n"
        "  fckstr test.png -saturation -<NUMBER_OF_CHOICE>\n"
+       "  fckstr test.png -ascii\n"
        "\n"
        "------------------------------------------------\n"
-       "  Fckstr - Beta 0.0.3\n"
+       "  Fckstr - Beta 0.0.4\n"
        "  -made by cog-\n");
        exit(0);
 }
@@ -57,7 +59,7 @@ void brightness_calculation(int *r, int *g, int *b, int threshold) {
 
 int user_cli_args (int argc, char **argv) {
     if (argc == 2 && strcmp(argv[1],"--version")==0) {
-        printf("fckstr version: 0.0.3");
+        printf("fckstr version: 0.0.4");
         exit(1);
     }
     if (argc == 1) {
