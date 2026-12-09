@@ -1,0 +1,2 @@
+src/PyEmbed/site-packages/**/*.py linguist-vendored=false
+*.bat linguist-detectable=true
