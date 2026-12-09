@@ -124,4 +124,4 @@ Much thanks to everyone who made/contributed to these projects
 
 Fckstr — Beta 0.4
 
-Made by cog.
+Made by k3iz3r.
