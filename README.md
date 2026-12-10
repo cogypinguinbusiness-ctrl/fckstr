@@ -39,7 +39,7 @@ git clone https://github.com/k3izer0/fckstr.git
 Then, navigate into the `fckster` directory. You can run the program using the following command (make sure your image is in the same directory):
 
 ```bash
-.\fckstr.exe <path_image> <option>
+.\fckstr.exe <image> <option>
 ```
 
 For example:
